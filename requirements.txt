@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.2
+duckdb>=1.1
+dbt-core>=1.10
+dbt-duckdb>=1.9
+streamlit>=1.48
+plotly>=5.20

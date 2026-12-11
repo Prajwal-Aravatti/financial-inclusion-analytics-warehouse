@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_loans
+    description: One row per loan, duplicates removed, disbursement dates normalized to ISO
+    columns:
+      - name: loan_id
+        tests: [unique, not_null]
+      - name: disbursement_date
+        tests: [not_null]
+  - name: stg_repayments
+    description: One row per accepted payment, both sources, amounts in INR, orphans excluded
+    columns:
+      - name: payment_id
+        tests: [unique, not_null]
+      - name: loan_id
+        tests: [not_null]
+  - name: stg_loan_monthly
+    description: One row per loan per report month with schedule-validated DPD

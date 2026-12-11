@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: One row per calendar day, 2023-2025
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: dim_branch
+    description: One row per branch, with its state
+    columns:
+      - name: branch_id
+        tests: [unique, not_null]
+
+  - name: dim_product
+    description: One row per loan product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: dim_borrower_segment
+    description: One row per borrower segment
+    columns:
+      - name: segment_id
+        tests: [unique, not_null]
+
+  - name: fct_loan_monthly
+    description: "Grain: one row per loan per month-end. Source for PAR, collection efficiency, vintage."
+    columns:
+      - name: loan_id
+        tests: [not_null]
+      - name: report_month
+        tests: [not_null]
+      - name: month_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: branch_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_branch'), field: branch_id}}
+      - name: product_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_id}}
+      - name: segment_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_borrower_segment'), field: segment_id}}
+      - name: disbursement_month
+        tests: [not_null]
+      - name: instalment_due
+        tests: [non_negative]
+      - name: amount_paid
+        tests: [non_negative]
+      - name: outstanding_principal
+        tests: [non_negative]
+      - name: days_past_due
+        tests: [non_negative]
+
+  - name: fct_repayment
+    description: "Grain: one row per accepted payment. Source for digital share and payment size."
+    columns:
+      - name: payment_id
+        tests: [unique, not_null]
+      - name: loan_id
+        tests: [not_null]
+      - name: payment_date_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: branch_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_branch'), field: branch_id}}
+      - name: product_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_id}}
+      - name: segment_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_borrower_segment'), field: segment_id}}
+      - name: amount_inr
+        tests: [non_negative]
+      - name: channel
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['UPI', 'BANK_TRANSFER', 'CASH']

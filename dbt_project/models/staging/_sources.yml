@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw CSVs loaded untouched by load/load_raw.py
+    tables:
+      - name: branches
+      - name: products
+      - name: borrower_segments
+      - name: loan_monthly_status
+      - name: loans
+        columns:
+          - name: loan_id
+            tests:
+              - unique:
+                  config: {severity: warn}       # detects seeded duplicates (SP3)
+      - name: repayments_digital
+        columns:
+          - name: payment_id
+            tests:
+              - unique:
+                  config: {severity: warn}       # detects seeded duplicates (SP3)
+      - name: repayments_cash
+        columns:
+          - name: payment_id
+            tests:
+              - unique:
+                  config: {severity: warn}

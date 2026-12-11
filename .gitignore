@@ -1,0 +1,7 @@
+data/
+warehouse.duckdb*
+dbt_project/target/
+dbt_project/logs/
+dbt_project/.user.yml
+__pycache__/
+*.zip

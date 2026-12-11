@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: kpi_par
+    description: "Grain: month x branch x product x segment. PAR30 / PAR90 with numerators and denominators."
+  - name: kpi_collection_efficiency
+    description: "Grain: month x branch x product x segment. Current-demand and total-demand collection efficiency."
+  - name: kpi_vintage
+    description: "Grain: disbursement-month cohort x months on book."
+  - name: kpi_digital_share
+    description: "Grain: payment month. Digital share by value and count, plus MoM / YoY share and volume growth."
+    columns:
+      - name: payment_month
+        tests: [unique, not_null]
+  - name: kpi_payment_size_by_channel
+    description: "Grain: payment month x channel."

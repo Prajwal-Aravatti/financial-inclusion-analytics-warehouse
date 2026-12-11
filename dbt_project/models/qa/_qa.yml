@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: qa_quarantined_repayments
+    description: Orphan payment transactions excluded from marts.fct_repayment
+    columns:
+      - name: payment_id
+        tests: [unique, not_null]
+  - name: qa_dpd_discrepancies
+    description: Servicing rows where raw days_past_due differed from FIFO schedule DPD
+  - name: qa_branch_month_completeness
+    description: Branch by month completeness audit for loan servicing and payment feeds
